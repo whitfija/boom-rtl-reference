@@ -2,3 +2,7 @@ Chipyard: 157dd69e49b9866be2bf8db390ee78bc38cd4438
 BOOM:     ba03175e0a3cf5c0d5a7f14d385ac1c8998c4428
 Config:   SmallBoomV3Config
 Build:    make CONFIG=SmallBoomV3Config (in sims/verilator)
+Date generated: 2026-12-13
+OS: Ubuntu 22.04.5 LTS (WSL)
+firtool:   CIRCT firtool-1.75.0
+Verilator: Verilator 5.022 2024-02-24 rev conda-forge build 1
