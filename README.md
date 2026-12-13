@@ -11,6 +11,9 @@ SystemVerilog. Module and signal names are therefore auto-generated; see
 `PROVENANCE.txt` for the exact Chipyard and BOOM commits and tool versions
 needed to regenerate it.
 
+## Purpose
+For demo, presentation, and report for final project in EE I4410 Advanced Computer Architecture,  a course at the City College of New York, Fall 2026.
+
 ## Contents
 - `rtl/`: generated SystemVerilog for the chip (files listed in `*.top.f`)
 - `*.top.f`: filelist of the chip's source files
