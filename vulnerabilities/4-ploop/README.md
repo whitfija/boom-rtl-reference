@@ -31,6 +31,17 @@ make CONFIG=SmallBoomV3LoopOnlyConfig run-binary BINARY=/path/to/ploop.riscv   #
 
 Not yet run.
 
+## Design note: trip-count confound (fixed before running)
+
+An earlier draft had the spy probe at a different trip count for the
+matched and mismatched cases, so the spy executed a different number of real
+iterations in each and raw cycle totals would have mixed extra work with the
+misprediction penalty. In the current `ploop.c` the spy **always** probes
+`TRAIN_TRIP_COUNT` (10); only the victim's trained trip count toggles between
+10 and `GUESS_TRIP_COUNT` (6). The spy's work is therefore identical every
+round and only predictor state differs. Disassembly of `shared_loop` confirms
+a real runtime-bounded loop with a backward `blt` (not unrolled or folded).
+
 ## What `ploop.c` is testing
 
 `shared_loop(trip_count)` holds one static loop-closing conditional branch,
@@ -43,7 +54,7 @@ through this same site, so they share one loop-predictor entry for it.
   2-bit-counter warmup but learning a trip *count* instead of a direction
   *bit*.
 - **Spy** (`spy_probe`) always calls `shared_loop(TRAIN_TRIP_COUNT)`, timed
-  with `rdcycle()` immediately before and after (see confound fix above). If
+  with `rdcycle()` immediately before and after (see the design note above). If
   the victim just trained toward `TRAIN_TRIP_COUNT`, the predictor expects
   exit at the same count the spy actually runs (fast, correctly predicted);
   if the victim trained toward `GUESS_TRIP_COUNT` instead, the predictor

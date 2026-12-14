@@ -25,11 +25,31 @@ brad_v1.c ~/chipyard/tests/atexit-workaround.c -o brad_v1.riscv
 cd ~/chipyard/sims/verilator
 make CONFIG=SmallBoomV3NLPOnlyConfig run-binary BINARY=/path/to/brad_v1.riscv   # expect: SUCCEEDS
 make CONFIG=SmallBoomV3Config        run-binary BINARY=/path/to/brad_v1.riscv   # expect: FAILS (TAGE wins)
+
+# Each run overwrites output/<config>/brad_v1.log - copy it out right away.
 ```
 
-## Result
+## Result (n=500 probes per category, `TRAIN_ROUNDS=2`, `secret_dir=1`)
 
-Not yet run. 
+| Config | MATCHED avg | MISMATCHED avg | Gap | Outcome |
+|---|---|---|---|---|
+| `SmallBoomV3NLPOnlyConfig` | 65 cycles | 77 cycles | ~12 | **Channel present** - matched is faster, as predicted |
+| `SmallBoomV3Config` (TAGE + loop) | 65 cycles | 64 cycles | ~1 | **No channel** - within noise |
+
+Both outcomes match the expectation from Chavda's Table 9.1: with only
+BIM + BTB in the chain the direction channel is readable, and once TAGE is
+present it no longer is. The ~12-cycle gap is similar in size to PINK's
+(~11). Run on Verilator; Chavda reports BRAD-v1 is unreliable on Verilator,
+but a clean gap was observed on this build.
+
+Limitations: run at `secret_dir=1` only (no `secret_dir=0` sign-flip check,
+unlike PINK and BRAD-v2). Raw logs: `brad_v1_nlponly.txt`,
+`brad_v1_default.txt`.
+
+Disassembly check: `shared_branch` compiles to a real `beqz` with two
+distinct arms (`+1` / `+2` to `sink`), not collapsed by the compiler. Note
+the hardware polarity is the reverse of the C source (`beqz` jumps when the
+`taken` argument is 0); this does not affect the measurement.
 
 ## What `brad_v1.c` is testing
 
