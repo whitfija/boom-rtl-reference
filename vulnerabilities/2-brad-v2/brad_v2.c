@@ -56,7 +56,7 @@
 #include <stdio.h>
 
 #define ATTACK_ROUNDS      1000   // total rounds; split evenly between the two guesses
-#define TRAIN_ROUNDS_V2    8      // UNVERIFIED GUESS -- TAGE's longer global history
+#define TRAIN_ROUNDS_V2    32      // UNVERIFIED GUESS -- TAGE's longer global history
                                   // makes the BIM state harder to hold stable than
                                   // under NLP (brad_v1.c's TRAIN_ROUNDS=2); tune
                                   // empirically once this is actually run (see TODO above).
@@ -64,7 +64,7 @@
 // The secret: which direction the victim's branch takes. In a real attack
 // this is attacker-unknown; fixed here so we can check the spy's inferred
 // guess against ground truth.
-static volatile uint8_t secret_dir = 1;
+static volatile uint8_t secret_dir = 0;
 
 static volatile uint32_t sink;
 
