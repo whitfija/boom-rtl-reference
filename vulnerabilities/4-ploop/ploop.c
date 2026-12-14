@@ -76,6 +76,12 @@
 #define GUESS_TRIP_COUNT    6      // the trip count used to train the victim toward a
                                    // MISMATCH against TRAIN_TRIP_COUNT.
 
+// Control experiment: which round parity counts as "match". Default 1 is the
+// original behaviour; build with -DMATCH_PARITY=0 to swap the order.
+#ifndef MATCH_PARITY
+#define MATCH_PARITY        1
+#endif
+
 static volatile uint32_t sink;
 
 static inline uint64_t rdcycle(void) {
@@ -140,7 +146,7 @@ int main(void) {
         // which trip count the victim trains toward, not a guess the spy
         // makes, because the spy's probe trip count never changes (that's
         // the whole point of the fix).
-        int guess_is_correct = round % 2;
+        int guess_is_correct = (round % 2 == MATCH_PARITY);
         int trained_trip = guess_is_correct ? TRAIN_TRIP_COUNT : GUESS_TRIP_COUNT;
 
         // --- Stage 1: victim saturates the shared loop-predictor entry
@@ -165,6 +171,7 @@ int main(void) {
         }
     }
 
+    printf("MATCH_PARITY = %d\n", MATCH_PARITY);
     printf("TRAIN_TRIP_COUNT = %d, GUESS_TRIP_COUNT = %d\n", TRAIN_TRIP_COUNT, GUESS_TRIP_COUNT);
     printf("victim trained MATCHING trip:    n=%d avg=%lu cycles  (expect: fast / predicted)\n",
            match_count, match_count ? (unsigned long)(match_total / match_count) : 0);
