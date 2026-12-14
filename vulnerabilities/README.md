@@ -16,7 +16,7 @@ BOOM Front-End,"* M.S. Thesis, Virginia Tech, 2023.
 ## Index
 
 | # | Vulnerability | Target structure | Config used |
-|---|---|---|---|---|
+|---|---|---|---|
 | 1 | BRAD-v1 - BRAnch Direction | BIM table + BTB, backed by the 1-level predictor (NLP) | `SmallBoomV3NLPOnlyConfig` (succeeds) vs. plain `SmallBoomV3Config` (fails under TAGE) |
 | 2 | BRAD-v2 - BRAnch Direction | Same BIM-table channel as BRAD-v1, backed by TAGE instead of NLP | `SmallBoomV3TAGENoLoopConfig` / plain `SmallBoomV3Config` |
 | 3 | [PINK](./3-pink) - Pointer-based INdirect jump with Known targets | BTB only, via a mispredicted indirect call | plain `SmallBoomV3Config` (no custom mixin needed) |
